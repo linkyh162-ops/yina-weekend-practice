@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yina · Saturday warm-up</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+
+:root{
+  --ink:#1f2a37; --muted:#5b6573; --line:#d5dbe3;
+  --page:#f1ede6; --card:#fcfbf8;
+  --teal:#0b5560; --teal-soft:#e7f3f4; --teal-mid:#c5e0e3;
+  --gold:#8a5a12; --gold-soft:#f8eedc; --gold-line:#e2c48a;
+  --green:#1b6b3a; --green-soft:#e6f5eb;
+  --red:#9b2335; --red-soft:#fbeaed;
+  --blue:#1e4d8c; --blue-soft:#e8f0fa;
+  --purple:#5b3b8c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);
+  font:18px/1.5 "Noto Sans SC","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Droid Sans Fallback",Arial,Helvetica,sans-serif}
+body{min-height:100vh}
+.wrap{max-width:740px;margin:0 auto;padding:18px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+h1{margin:0;color:var(--teal);font-size:24px;line-height:1.25}
+.meta{color:var(--muted);font-size:14px;margin-top:2px}
+.time{background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:13px;
+  padding:3px 10px;border-radius:99px;white-space:nowrap}
+.chant{background:var(--gold-soft);border:1.5px solid var(--gold-line);border-radius:12px;
+  padding:10px 14px;margin:0 0 14px;color:var(--gold)}
+.chant b{color:var(--gold)}
+.chant .line{font-weight:700}
+.card{background:var(--card);border:1px solid #e4ded3;border-radius:14px;
+  padding:20px 22px;box-shadow:0 8px 24px rgba(31,42,55,.06)}
+.card h2{margin:0 0 10px;color:var(--teal);font-size:20px}
+.hint{color:var(--muted);font-size:16px;margin:0 0 14px}
+.concept{background:#fff;border:1.5px solid var(--teal-mid);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.concept .title{font-weight:800;color:var(--teal);font-size:20px;text-align:center;margin:0 0 10px}
+.ex{text-align:center;font-size:18px;margin:8px 0 12px;line-height:1.7}
+.ex .s{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ex .v{color:var(--red);font-weight:700;border:2px solid var(--red);padding:0 5px;border-radius:4px}
+.ex .o{color:var(--green);font-weight:700;border:2px solid var(--green);border-radius:999px;padding:0 8px}
+.defs{margin:0;padding:0;list-style:none}
+.defs li{margin:6px 0}
+.arrowbox{margin-top:12px;padding:10px 12px;background:var(--teal-soft);border-radius:10px;text-align:center}
+.arrowbox .pred{font-weight:700}
+.arrowbox .path{margin-top:6px;color:var(--teal);font-weight:800}
+.arrowbox .from{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;
+  border-radius:10px;padding:10px 14px;color:var(--ink);min-height:44px}
+button:hover{background:#f3f5f7}
+button:disabled{cursor:default;opacity:.9}
+button.primary{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+button.primary:hover{background:#094740}
+.opt{flex:1 1 30%;min-width:120px;text-align:center;font-weight:650}
+.opt.right{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.opt.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.sentence{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0;
+  font-size:22px;font-weight:650}
+.chunk{min-height:48px;padding:8px 14px;border:2px solid var(--line);background:#fff;
+  border-radius:12px;font:inherit;font-weight:700}
+.chunk.s{color:var(--blue);border-color:var(--blue);background:var(--blue-soft);
+  text-decoration:underline;text-underline-offset:3px}
+.chunk.v{color:var(--red);border-color:var(--red);background:var(--red-soft);border-radius:6px}
+.chunk.o{color:var(--green);border-color:var(--green);background:var(--green-soft);border-radius:999px}
+.prompt{font-weight:750;margin:0 0 8px;font-size:19px}
+.fb{min-height:52px;margin:12px 0 4px;padding:10px 12px;border-radius:10px;font-size:16.5px;line-height:1.4}
+.fb.ok{background:var(--green-soft);color:var(--green);border:1px solid #b7dcc5}
+.fb.no{background:var(--red-soft);color:var(--red);border:1px solid #f0c5cc}
+.fb.wait{background:#eef0f3;color:var(--muted);border:1px solid var(--line)}
+.progress{color:var(--muted);font-size:14px;margin:0 0 8px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:8px 0 0}
+.key span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+.labels{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.lab{border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;background:#fff;font-size:15px}
+.lab .who{font-weight:800}
+.lab.bad{border-style:solid}
+.done{text-align:center;padding:12px 8px}
+.done p{margin:8px 0}
+.pair{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.pair .tag{font-size:13px;font-weight:700;color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="title">Saturday warm-up</h1>
+      <div class="meta">Yina · Weekend practice · Saturday · Do this first, then the paper.</div>
+    </div>
+    <div class="time">about 5 minutes</div>
+  </div>
+  <div id='chantbox'></div>
+  <p class="progress" id="progress"></p>
+  <div class="card">
+    <p class="hint" id="hint"></p>
+    <div id="area"></div>
+    <div id="fb" class="fb wait">Tap your answer.</div>
+    <div class="footer">
+      <div></div>
+      <button class="primary" id="next" type="button">Next</button>
+    </div>
+    <div id='keybox'></div>
+  </div>
+</div>
+<script>
+const DAY = {"heading": "Saturday warm-up", "day": "Saturday"};
+const STEPS = [{"type": "info", "title": "Saturday warm-up", "hint": "About 5 minutes. Do this first. Then do the paper worksheet for this day.", "html": "<div id=\"concept-slot\"></div><p class=\"hint\">The box at the top is the same every day. Use these three questions every time.</p>", "wait": "Read the card and the three questions, then tap Next.", "nextLabel": "Next"}, {"type": "mcq", "title": "Match the words", "hint": "", "prompt": "Subject is the ______.", "choices": ["doer", "receiver", "action"], "answer": 0, "yes": "Yes. Subject = doer (the person or thing that does the action).", "no": "Not this one. Subject = doer. Who did it? That is the subject."}, {"type": "mcq", "title": "Match the words", "hint": "", "prompt": "Verb is the ______.", "choices": ["doer", "receiver", "action"], "answer": 2, "yes": "Yes. The verb is the action: what they did.", "no": "Not this one. The verb is the action. What did they do?"}, {"type": "mcq", "title": "Match the words", "hint": "", "prompt": "Object is the ______.", "choices": ["doer", "receiver", "action"], "answer": 1, "yes": "Yes. Object = receiver (the person or thing that receives the action).", "no": "Not this one. Object = receiver. To whom / what?"}, {"type": "tap", "title": "Colour the example", "hint": "", "prompt": "Tap the subject. Who did it?", "chunks": [{"text": "I"}, {"text": "hit"}, {"text": "a man."}], "target": 0, "mark": "s", "yes": "Yes. I did it, so I is the subject.", "no": "Who did it? I did it, so I is the subject."}, {"type": "tap", "title": "Colour the example", "hint": "", "prompt": "Tap the verb. What did they do?", "chunks": [{"text": "I"}, {"text": "hit"}, {"text": "a man."}], "target": 1, "mark": "v", "yes": "Yes. Hit is the action, so hit is the verb.", "no": "What did they do? I hit. Hit is the verb."}, {"type": "tap", "title": "Colour the example", "hint": "", "prompt": "Tap the object. To whom / what?", "chunks": [{"text": "I"}, {"text": "hit"}, {"text": "a man."}], "target": 2, "mark": "o", "yes": "Yes. A man received the action, so a man is the object.", "no": "To whom / what? I hit a man, so a man is the object."}, {"type": "tap", "title": "Case record 1 of 5", "hint": "", "prompt": "Tap the subject. Who did it?", "chunks": [{"text": "The cat"}, {"text": "stole"}, {"text": "the fish."}], "target": 0, "mark": "s", "yes": "Yes. The cat did it. The cat is the subject.", "no": "Who did it? The cat did it, so The cat is the subject."}, {"type": "tap", "title": "Case record 1 of 5", "hint": "", "prompt": "Tap the verb. What did they do?", "chunks": [{"text": "The cat"}, {"text": "stole"}, {"text": "the fish."}], "target": 1, "mark": "v", "yes": "Yes. Stole is the action, so stole is the verb.", "no": "What did they do? The cat stole. Stole is the verb."}, {"type": "tap", "title": "Case record 1 of 5", "hint": "", "prompt": "Tap the object. To whom / what?", "chunks": [{"text": "The cat"}, {"text": "stole"}, {"text": "the fish."}], "target": 2, "mark": "o", "yes": "Yes. The fish received the action, so the fish is the object.", "no": "To whom / what? The cat stole the fish, so the fish is the object."}, {"type": "tap", "title": "Case record 2 of 5", "hint": "", "prompt": "Tap the subject. Who did it?", "chunks": [{"text": "A bird"}, {"text": "took"}, {"text": "my sandwich."}], "target": 0, "mark": "s", "yes": "Yes. A bird did it. A bird is the subject.", "no": "Who did it? A bird did it, so A bird is the subject."}, {"type": "tap", "title": "Case record 2 of 5", "hint": "", "prompt": "Tap the verb. What did they do?", "chunks": [{"text": "A bird"}, {"text": "took"}, {"text": "my sandwich."}], "target": 1, "mark": "v", "yes": "Yes. Took is the action, so took is the verb.", "no": "What did they do? A bird took. Took is the verb."}, {"type": "tap", "title": "Case record 2 of 5", "hint": "", "prompt": "Tap the object. To whom / what?", "chunks": [{"text": "A bird"}, {"text": "took"}, {"text": "my sandwich."}], "target": 2, "mark": "o", "yes": "Yes. My sandwich received the action, so my sandwich is the object.", "no": "To whom / what? A bird took my sandwich, so my sandwich is the object."}, {"type": "tap", "title": "Case record 3 of 5", "hint": "", "prompt": "Tap the subject. Who did it?", "chunks": [{"text": "Tom"}, {"text": "kicked"}, {"text": "the ball."}], "target": 0, "mark": "s", "yes": "Yes. Tom did it. Tom is the subject.", "no": "Who did it? Tom did it, so Tom is the subject."}, {"type": "tap", "title": "Case record 3 of 5", "hint": "", "prompt": "Tap the verb. What did they do?", "chunks": [{"text": "Tom"}, {"text": "kicked"}, {"text": "the ball."}], "target": 1, "mark": "v", "yes": "Yes. Kicked is the action, so kicked is the verb.", "no": "What did they do? Tom kicked. Kicked is the verb."}, {"type": "tap", "title": "Case record 3 of 5", "hint": "", "prompt": "Tap the object. To whom / what?", "chunks": [{"text": "Tom"}, {"text": "kicked"}, {"text": "the ball."}], "target": 2, "mark": "o", "yes": "Yes. The ball received the action, so the ball is the object.", "no": "To whom / what? Tom kicked the ball, so the ball is the object."}, {"type": "tap", "title": "Case record 4 of 5", "hint": "", "prompt": "Tap the subject. Who did it?", "chunks": [{"text": "The baby"}, {"text": "dropped"}, {"text": "the cup."}], "target": 0, "mark": "s", "yes": "Yes. The baby did it. The baby is the subject.", "no": "Who did it? The baby did it, so The baby is the subject."}, {"type": "tap", "title": "Case record 4 of 5", "hint": "", "prompt": "Tap the verb. What did they do?", "chunks": [{"text": "The baby"}, {"text": "dropped"}, {"text": "the cup."}], "target": 1, "mark": "v", "yes": "Yes. Dropped is the action, so dropped is the verb.", "no": "What did they do? The baby dropped. Dropped is the verb."}, {"type": "tap", "title": "Case record 4 of 5", "hint": "", "prompt": "Tap the object. To whom / what?", "chunks": [{"text": "The baby"}, {"text": "dropped"}, {"text": "the cup."}], "target": 2, "mark": "o", "yes": "Yes. The cup received the action, so the cup is the object.", "no": "To whom / what? The baby dropped the cup, so the cup is the object."}, {"type": "tap", "title": "Case record 5 of 5", "hint": "", "prompt": "Tap the subject. Who did it?", "chunks": [{"text": "Mia"}, {"text": "opened"}, {"text": "the window."}], "target": 0, "mark": "s", "yes": "Yes. Mia did it. Mia is the subject.", "no": "Who did it? Mia did it, so Mia is the subject."}, {"type": "tap", "title": "Case record 5 of 5", "hint": "", "prompt": "Tap the verb. What did they do?", "chunks": [{"text": "Mia"}, {"text": "opened"}, {"text": "the window."}], "target": 1, "mark": "v", "yes": "Yes. Opened is the action, so opened is the verb.", "no": "What did they do? Mia opened. Opened is the verb."}, {"type": "tap", "title": "Case record 5 of 5", "hint": "", "prompt": "Tap the object. To whom / what?", "chunks": [{"text": "Mia"}, {"text": "opened"}, {"text": "the window."}], "target": 2, "mark": "o", "yes": "Yes. The window received the action, so the window is the object.", "no": "To whom / what? Mia opened the window, so the window is the object."}, {"type": "end", "title": "Saturday warm-up is finished", "hint": "", "html": "<div class=\"done\">\n        <p>You have finished the Saturday warm-up.</p>\n        <p><b>Now do the Saturday worksheet on paper.</b></p>\n        <p>On the paper, underline the subject in blue, box the verb in red, and circle the object in green.</p>\n        </div>", "wait": "The paper is next. It takes about 10 to 15 minutes."}];
+
+function $(id){return document.getElementById(id)}
+function el(html){const d=document.createElement("div");d.innerHTML=html.trim();return d.firstChild}
+
+function renderChant(){
+  return `<div class="chant">
+    <div class="line">Who did it? → Subject.</div>
+    <div class="line">What did they do? → Verb.</div>
+    <div class="line">To whom / what? → Object.</div>
+  </div>`;
+}
+function renderConcept(){
+  return `<div class="concept">
+    <div class="title">Subject + Predicate + Object</div>
+    <div class="ex">
+      <span class="s">I</span> <span style="color:#5b6573;font-size:14px">(subject = noun)</span>
+      &nbsp;<span class="v">hit</span> <span style="color:#5b6573;font-size:14px">(predicate = verb)</span>
+      &nbsp;<span class="o">a man</span> <span style="color:#5b6573;font-size:14px">(object = noun)</span>.
+    </div>
+    <ul class="defs">
+      <li><b>Subject = doer</b>（发出动作的人或者事）</li>
+      <li><b>Object = receiver</b>（接收动作的人或者事）</li>
+      <li><b>Predicate = verb (action/linking verb)</b></li>
+    </ul>
+    <div class="arrowbox">
+      <div class="pred">Predicate = verb (<span class="from">action</span> / linking verb)</div>
+      <div class="path"><span class="from">action</span> → S + V + O</div>
+    </div>
+  </div>`;
+}
+function colourKey(){
+  return `<div class="key">
+    <span><i class="dot" style="background:#1e4d8c"></i> Subject — underline in blue</span>
+    <span><i class="dot" style="background:#9b2335"></i> Verb — box in red</span>
+    <span><i class="dot" style="background:#1b6b3a"></i> Object — circle in green</span>
+  </div>`;
+}
+
+let step = 0;
+let locked = false;
+
+function setFB(kind, text){
+  const n = $("fb");
+  n.className = "fb " + kind;
+  n.textContent = text;
+}
+
+function show(){
+  locked = false;
+  const s = STEPS[step];
+  $("progress").textContent = "Step " + (step+1) + " of " + STEPS.length;
+  $("title").textContent = s.title || DAY.heading;
+  $("hint").textContent = s.hint || "";
+  $("area").innerHTML = "";
+  $("fb").className = "fb wait";
+  $("fb").textContent = s.wait || "Tap your answer.";
+  $("next").style.visibility = (s.type==="info" || s.type==="end") ? "visible" : "hidden";
+  $("next").textContent = s.nextLabel || "Next";
+  if(s.type==="info"){
+    $("area").innerHTML = s.html;
+    $("fb").className = "fb wait";
+    $("fb").textContent = s.wait || "Read this, then tap Next.";
+  } else if(s.type==="mcq"){
+    renderMCQ(s);
+  } else if(s.type==="tap"){
+    renderTap(s);
+  } else if(s.type==="wronglab"){
+    renderWrong(s);
+  } else if(s.type==="end"){
+    $("area").innerHTML = s.html;
+    $("fb").className = "fb ok";
+    $("fb").textContent = s.wait || "";
+    $("next").style.visibility = "hidden";
+  }
+}
+
+function renderMCQ(s){
+  const box = document.createElement("div");
+  box.innerHTML = `<p class="prompt">${s.prompt}</p><div class="row" id="opts"></div>`;
+  $("area").appendChild(box);
+  s.choices.forEach((c,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = c;
+    b.onclick = ()=>{
+      if(locked) return;
+      if(i===s.answer){
+        b.classList.add("right");
+        locked = true;
+        setFB("ok", s.yes);
+        $("next").style.visibility = "visible";
+      } else {
+        b.classList.add("wrong");
+        setFB("no", s.no);
+      }
+    };
+    $("opts").appendChild(b);
+  });
+}
+
+function renderTap(s){
+  const box = document.createElement("div");
+  const sent = document.createElement("div");
+  sent.className = "sentence";
+  const marks = {};
+  s.chunks.forEach((ch,i)=>{
+    const b = document.createElement("button");
+    b.className = "chunk";
+    b.textContent = ch.text;
+    b.onclick = ()=>{
+      if(locked) return;
+      if(i===s.target){
+        b.classList.add(s.mark);
+        locked = true;
+        setFB("ok", s.yes);
+        $("next").style.visibility = "visible";
+      } else {
+        b.classList.add("wrong");
+        setFB("no", s.no);
+        setTimeout(()=>{ if(!locked){ b.classList.remove("wrong"); } }, 700);
+      }
+    };
+    sent.appendChild(b);
+    if(ch.after){
+      const sp = document.createElement("span");
+      sp.textContent = ch.after;
+      sp.style.alignSelf="center";
+      sent.appendChild(sp);
+    }
+  });
+  const p = document.createElement("p");
+  p.className = "prompt";
+  p.textContent = s.prompt;
+  box.appendChild(p);
+  box.appendChild(sent);
+  $("area").appendChild(box);
+}
+
+function renderWrong(s){
+  const box = document.createElement("div");
+  box.innerHTML = `<p class="prompt">${s.prompt}</p>`;
+  const row = document.createElement("div");
+  row.className = "labels";
+  // show sentence as chunks with given labels
+  const sent = document.createElement("div");
+  sent.className = "sentence";
+  s.chunks.forEach((ch,i)=>{
+    const wrap = document.createElement("div");
+    wrap.style.textAlign="center";
+    const b = document.createElement("button");
+    b.className = "chunk " + (ch.show || "");
+    b.textContent = ch.text;
+    const lab = document.createElement("div");
+    lab.className = "lab";
+    lab.innerHTML = `<span class="who">${ch.label}</span>`;
+    b.onclick = lab.onclick = ()=>{
+      if(locked) return;
+      if(i===s.wrong){
+        locked = true;
+        lab.classList.add("bad");
+        lab.style.background = "var(--red-soft)";
+        lab.style.borderColor = "var(--red)";
+        setFB("ok", s.yes);
+        $("next").style.visibility = "visible";
+      } else {
+        setFB("no", s.no);
+      }
+    };
+    wrap.appendChild(b);
+    wrap.appendChild(lab);
+    sent.appendChild(wrap);
+  });
+  box.appendChild(sent);
+  $("area").appendChild(box);
+}
+
+function goNext(){
+  if(step < STEPS.length-1){ step++; show(); }
+}
+
+$('chantbox').outerHTML = renderChant();
+$('keybox').outerHTML = colourKey();
+
+function boot(){
+  // fill concept slot when present after each show
+  const _show = show;
+  window.show = function(){
+    _show();
+    const slot = document.getElementById("concept-slot");
+    if(slot) slot.innerHTML = renderConcept();
+  };
+  document.getElementById("next").onclick = goNext;
+  show();
+}
+boot();
+</script>
+</body>
+</html>
